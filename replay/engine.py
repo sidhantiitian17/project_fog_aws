@@ -22,6 +22,8 @@ from . import v51_core as core
 
 IST = timezone(timedelta(hours=5, minutes=30))
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
+UI_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui")
+UI_DATA = os.path.join(UI_DIR, "replay-data.json")
 
 # An inbound update older than this cannot be trusted. Exactly 15 minutes old is
 # still fresh; one second more is stale.
@@ -302,3 +304,22 @@ def score(scenario_id):
         result["alternativeDeparted"] = {**sc["alternativeDeparted"], "label": ALTERNATIVE_LABEL}
     out["scoring"] = result
     return out
+
+
+def export(path=UI_DATA):
+    """Write every scenario's trip, steps and scoring to one JSON file for the UI."""
+    data = []
+    for sid in scenario_ids():
+        s = load(sid)
+        data.append({
+            "scenarioId": sid,
+            "label": s["label"],
+            "source": s["source"],
+            "names": s.get("names", {}),
+            "trip": s["trip"],
+            "steps": replay(sid),
+            "score": score(sid)["scoring"],
+        })
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"mode": "replay", "scenarios": data}, f, ensure_ascii=False, indent=1)
+    return path

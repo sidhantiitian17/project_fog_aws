@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fog Mode · connection replay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="fog" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="brand">Fog Mode</p>
+      <h1>Will I make my connection?</h1>
+      <p class="banner" id="label" role="note">Replay, not live data</p>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Scenarios"></nav>
+
+    <section class="trip card" id="trip" aria-label="Trip"></section>
+
+    <section class="card status" id="status" aria-live="polite">
+      <div class="status-head">
+        <span class="chip" id="chip">…</span>
+        <span class="when" id="when"></span>
+      </div>
+      <p class="reason" id="reason"></p>
+      <dl class="facts" id="facts"></dl>
+      <div class="alt" id="alt" hidden></div>
+    </section>
+
+    <section class="card controls" aria-label="Replay controls">
+      <button id="prev" type="button" aria-label="Previous step">‹ Back</button>
+      <ol class="steps" id="steps"></ol>
+      <button id="next" type="button" aria-label="Next step">Next ›</button>
+    </section>
+
+    <section class="card outcome" aria-label="What actually happened">
+      <button id="reveal" type="button">Reveal what actually happened</button>
+      <div id="score" hidden></div>
+    </section>
+
+    <footer>
+      <p id="source"></p>
+      <p>Decisions use only the updates published by each step's time. Old or missing data shows as Unknown, never Safe. Seats on alternatives are not checked.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

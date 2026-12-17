@@ -18,8 +18,11 @@ python3 -m replay list
 python3 -m replay run ndls-chandigarh             # one recorder payload per line
 python3 -m replay run ndls-chandigarh --evidence  # with the numbers behind each decision
 python3 -m replay score ndls-chandigarh           # compare with the held-back outcome
+python3 -m replay serve                          # passenger UI on http://127.0.0.1:8080
 python3 -m unittest discover -s tests -v
 ```
+
+The UI in `ui/` is a static page (no build step) that reads `ui/replay-data.json`. Refresh that file with `python3 -m replay export` after changing a fixture; a test fails if it is out of date. It can be hosted as static files, for example on S3.
 
 Each payload matches the recorder contract in `infra/REPLAY_INTEGRATION.md`:
 `{"mode":"replay","scenarioId":...,"stepId":...,"status":"SAFE|AT_RISK|UNKNOWN","reason":...}`.

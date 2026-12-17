@@ -1,0 +1,308 @@
+{
+ "mode": "replay",
+ "scenarios": [
+  {
+   "scenarioId": "ndls-chandigarh",
+   "label": "Historical replay, not live data",
+   "source": "Recorded run of 15 Dec 2026, as shared by the team. When each update was published is not known, so publication times are assumed equal to the event time.",
+   "names": {
+    "12391": "Shramjeevi Express",
+    "12011": "Kalka Shatabdi",
+    "12925": "Paschim Express"
+   },
+   "trip": {
+    "station": "NDLS",
+    "destination": "CDG",
+    "walkMin": 10,
+    "walkMax": 20,
+    "first": {
+     "number": "12391",
+     "date": "2026-12-14",
+     "scheduled": "2026-12-15T04:40:00+05:30"
+    },
+    "second": {
+     "number": "12011",
+     "date": "2026-12-15",
+     "scheduled": "2026-12-15T07:40:00+05:30",
+     "to": "CDG"
+    },
+    "alternatives": [
+     {
+      "number": "12925",
+      "date": "2026-12-14",
+      "scheduled": "2026-12-15T11:15:00+05:30",
+      "to": "CDG"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "decision": {
+      "mode": "replay",
+      "scenarioId": "ndls-chandigarh",
+      "stepId": "step-001",
+      "status": "UNKNOWN",
+      "reason": "No usable update on 12391 Shramjeevi Express yet, so the connection can't be judged."
+     },
+     "evidence": {
+      "label": "Historical replay, not live data",
+      "evaluatedAt": "2026-12-15T04:15:00+05:30",
+      "coreStatus": "UNCERTAIN",
+      "inputEventIds": [],
+      "publicationTime": "assumed",
+      "freshness": "MISSING",
+      "inboundAgeMinutes": null,
+      "staleAfterMinutes": 15,
+      "estimatedArrival": null,
+      "connectingDeparture": "2026-12-15T07:40:00+05:30",
+      "transferMinutes": {
+       "min": 10,
+       "max": 20
+      },
+      "safetyMarginMinutes": 10,
+      "bufferMinutes": 150,
+      "assumedRun": {
+       "train": "12391",
+       "from": "MB",
+       "to": "NDLS",
+       "minutes": 205,
+       "source": "Archive timetable (MIT-licensed Indian-Railway-Data): Moradabad 01:45 to New Delhi 05:10. It may be out of date."
+      },
+      "alternative": {
+       "train": "12925",
+       "name": "Paschim Express",
+       "scheduledDeparture": "2026-12-15T11:15:00+05:30",
+       "label": "Scheduled Alternative",
+       "seats": "Not checked"
+      }
+     }
+    },
+    {
+     "decision": {
+      "mode": "replay",
+      "scenarioId": "ndls-chandigarh",
+      "stepId": "step-002",
+      "status": "AT_RISK",
+      "reason": "Estimated arrival of 12391 Shramjeevi Express is 07:48, after 12011 Kalka Shatabdi leaves at 07:40, so the connection is at risk. Scheduled Alternative: 12925 Paschim Express at 11:15, seats not checked."
+     },
+     "evidence": {
+      "label": "Historical replay, not live data",
+      "evaluatedAt": "2026-12-15T04:25:00+05:30",
+      "coreStatus": "HIGH_RISK",
+      "inputEventIds": [
+       "evt-12391-mb-departed"
+      ],
+      "publicationTime": "assumed",
+      "freshness": "FRESH",
+      "inboundAgeMinutes": 2,
+      "staleAfterMinutes": 15,
+      "estimatedArrival": "2026-12-15T07:48:00+05:30",
+      "connectingDeparture": "2026-12-15T07:40:00+05:30",
+      "transferMinutes": {
+       "min": 10,
+       "max": 20
+      },
+      "safetyMarginMinutes": 10,
+      "bufferMinutes": -38,
+      "assumedRun": {
+       "train": "12391",
+       "from": "MB",
+       "to": "NDLS",
+       "minutes": 205,
+       "source": "Archive timetable (MIT-licensed Indian-Railway-Data): Moradabad 01:45 to New Delhi 05:10. It may be out of date."
+      },
+      "alternative": {
+       "train": "12925",
+       "name": "Paschim Express",
+       "scheduledDeparture": "2026-12-15T11:15:00+05:30",
+       "label": "Scheduled Alternative",
+       "seats": "Not checked"
+      }
+     }
+    }
+   ],
+   "score": {
+    "actualArrival": "2026-12-15T08:43:00+05:30",
+    "connectingDeparture": "2026-12-15T07:40:00+05:30",
+    "actualArrivalAfterDeparture": true,
+    "firstWarning": {
+     "stepId": "step-002",
+     "at": "2026-12-15T04:25:00+05:30",
+     "minutesBeforeConnectingDeparture": 195,
+     "estimatedArrival": "2026-12-15T07:48:00+05:30",
+     "estimateErrorMinutes": 55
+    },
+    "alternativeDeparted": {
+     "train": "12925",
+     "station": "NDLS",
+     "time": "2026-12-15T11:08:00+05:30",
+     "label": "Scheduled Alternative"
+    }
+   }
+  },
+  {
+   "scenarioId": "safe-connection",
+   "label": "Constructed replay example, not live data",
+   "source": "Made-up example to show a comfortable connection. It is not a record of a real run.",
+   "names": {
+    "12391": "Shramjeevi Express",
+    "12011": "Kalka Shatabdi",
+    "12925": "Paschim Express"
+   },
+   "trip": {
+    "station": "NDLS",
+    "destination": "CDG",
+    "walkMin": 10,
+    "walkMax": 20,
+    "first": {
+     "number": "12391",
+     "date": "2026-12-14",
+     "scheduled": "2026-12-15T04:40:00+05:30"
+    },
+    "second": {
+     "number": "12011",
+     "date": "2026-12-15",
+     "scheduled": "2026-12-15T07:40:00+05:30",
+     "to": "CDG"
+    },
+    "alternatives": [
+     {
+      "number": "12925",
+      "date": "2026-12-14",
+      "scheduled": "2026-12-15T11:15:00+05:30",
+      "to": "CDG"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "decision": {
+      "mode": "replay",
+      "scenarioId": "safe-connection",
+      "stepId": "step-001",
+      "status": "SAFE",
+      "reason": "Estimated arrival of 12391 Shramjeevi Express is 04:45, 175 minutes before 12011 Kalka Shatabdi leaves at 07:40."
+     },
+     "evidence": {
+      "label": "Constructed replay example, not live data",
+      "evaluatedAt": "2026-12-15T01:30:00+05:30",
+      "coreStatus": "ON_TRACK",
+      "inputEventIds": [
+       "evt-safe-12011-ndls-etd",
+       "evt-safe-12391-mb-departed"
+      ],
+      "publicationTime": "assumed",
+      "freshness": "FRESH",
+      "inboundAgeMinutes": 10,
+      "staleAfterMinutes": 15,
+      "estimatedArrival": "2026-12-15T04:45:00+05:30",
+      "connectingDeparture": "2026-12-15T07:40:00+05:30",
+      "transferMinutes": {
+       "min": 10,
+       "max": 20
+      },
+      "safetyMarginMinutes": 0,
+      "bufferMinutes": 155,
+      "assumedRun": {
+       "train": "12391",
+       "from": "MB",
+       "to": "NDLS",
+       "minutes": 205,
+       "source": "Archive timetable (MIT-licensed Indian-Railway-Data). It may be out of date."
+      },
+      "alternative": {
+       "train": "12925",
+       "name": "Paschim Express",
+       "scheduledDeparture": "2026-12-15T11:15:00+05:30",
+       "label": "Scheduled Alternative",
+       "seats": "Not checked"
+      }
+     }
+    }
+   ],
+   "score": null
+  },
+  {
+   "scenarioId": "stale-feed",
+   "label": "Constructed replay example, not live data",
+   "source": "Made-up example where the latest update is too old to trust. It is not a record of a real run.",
+   "names": {
+    "12391": "Shramjeevi Express",
+    "12011": "Kalka Shatabdi",
+    "12925": "Paschim Express"
+   },
+   "trip": {
+    "station": "NDLS",
+    "destination": "CDG",
+    "walkMin": 10,
+    "walkMax": 20,
+    "first": {
+     "number": "12391",
+     "date": "2026-12-14",
+     "scheduled": "2026-12-15T04:40:00+05:30"
+    },
+    "second": {
+     "number": "12011",
+     "date": "2026-12-15",
+     "scheduled": "2026-12-15T07:40:00+05:30",
+     "to": "CDG"
+    },
+    "alternatives": [
+     {
+      "number": "12925",
+      "date": "2026-12-14",
+      "scheduled": "2026-12-15T11:15:00+05:30",
+      "to": "CDG"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "decision": {
+      "mode": "replay",
+      "scenarioId": "stale-feed",
+      "stepId": "step-001",
+      "status": "UNKNOWN",
+      "reason": "The latest update on 12391 Shramjeevi Express is 40 minutes old (limit 15), so the connection can't be judged."
+     },
+     "evidence": {
+      "label": "Constructed replay example, not live data",
+      "evaluatedAt": "2026-12-15T02:30:00+05:30",
+      "coreStatus": "UNCERTAIN",
+      "inputEventIds": [
+       "evt-stale-12011-ndls-etd",
+       "evt-stale-12391-mb-departed"
+      ],
+      "publicationTime": "assumed",
+      "freshness": "STALE",
+      "inboundAgeMinutes": 40,
+      "staleAfterMinutes": 15,
+      "estimatedArrival": "2026-12-15T05:15:00+05:30",
+      "connectingDeparture": "2026-12-15T07:40:00+05:30",
+      "transferMinutes": {
+       "min": 10,
+       "max": 20
+      },
+      "safetyMarginMinutes": 10,
+      "bufferMinutes": 115,
+      "assumedRun": {
+       "train": "12391",
+       "from": "MB",
+       "to": "NDLS",
+       "minutes": 205,
+       "source": "Archive timetable (MIT-licensed Indian-Railway-Data). It may be out of date."
+      },
+      "alternative": {
+       "train": "12925",
+       "name": "Paschim Express",
+       "scheduledDeparture": "2026-12-15T11:15:00+05:30",
+       "label": "Scheduled Alternative",
+       "seats": "Not checked"
+      }
+     }
+    }
+   ],
+   "score": null
+  }
+ ]
+}

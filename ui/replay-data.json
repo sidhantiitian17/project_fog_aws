@@ -47,7 +47,7 @@
      "evidence": {
       "label": "Historical replay, not live data",
       "evaluatedAt": "2026-12-15T04:15:00+05:30",
-      "rule": "NO_INBOUND_UPDATE",
+      "coreStatus": "UNCERTAIN",
       "inputEventIds": [],
       "publicationTime": "assumed",
       "freshness": "MISSING",
@@ -59,8 +59,8 @@
        "min": 10,
        "max": 20
       },
-      "unconfirmedBufferMinutes": 0,
-      "spareMinutes": null,
+      "safetyMarginMinutes": 10,
+      "bufferMinutes": 150,
       "assumedRun": {
        "train": "12391",
        "from": "MB",
@@ -68,7 +68,13 @@
        "minutes": 203,
        "source": "Scheduled timetable: Moradabad 01:17 to New Delhi 04:40 (etrain.info, checked 17 Dec 2026). The real running time can differ."
       },
-      "alternative": null
+      "alternative": {
+       "train": "12925",
+       "name": "Paschim Express",
+       "scheduledDeparture": "2026-12-15T11:05:00+05:30",
+       "label": "Scheduled Alternative",
+       "seats": "Not checked"
+      }
      }
     },
     {
@@ -82,7 +88,7 @@
      "evidence": {
       "label": "Historical replay, not live data",
       "evaluatedAt": "2026-12-15T04:25:00+05:30",
-      "rule": "TRANSFER_TOO_SHORT",
+      "coreStatus": "HIGH_RISK",
       "inputEventIds": [
        "evt-12391-mb-departed"
       ],
@@ -96,8 +102,8 @@
        "min": 10,
        "max": 20
       },
-      "unconfirmedBufferMinutes": 10,
-      "spareMinutes": -36,
+      "safetyMarginMinutes": 10,
+      "bufferMinutes": -36,
       "assumedRun": {
        "train": "12391",
        "from": "MB",
@@ -180,7 +186,7 @@
      "evidence": {
       "label": "Constructed replay example, not live data",
       "evaluatedAt": "2026-12-15T01:30:00+05:30",
-      "rule": "TRANSFER_FITS",
+      "coreStatus": "ON_TRACK",
       "inputEventIds": [
        "evt-safe-12011-ndls-etd",
        "evt-safe-12391-mb-departed"
@@ -195,8 +201,8 @@
        "min": 10,
        "max": 20
       },
-      "unconfirmedBufferMinutes": 0,
-      "spareMinutes": 157,
+      "safetyMarginMinutes": 0,
+      "bufferMinutes": 157,
       "assumedRun": {
        "train": "12391",
        "from": "MB",
@@ -204,7 +210,13 @@
        "minutes": 203,
        "source": "Scheduled timetable: Moradabad 01:17 to New Delhi 04:40 (etrain.info, checked 17 Dec 2026). The real running time can differ."
       },
-      "alternative": null
+      "alternative": {
+       "train": "12925",
+       "name": "Paschim Express",
+       "scheduledDeparture": "2026-12-15T11:05:00+05:30",
+       "label": "Scheduled Alternative",
+       "seats": "Not checked"
+      }
      }
     }
    ],
@@ -256,7 +268,7 @@
      "evidence": {
       "label": "Constructed replay example, not live data",
       "evaluatedAt": "2026-12-15T02:30:00+05:30",
-      "rule": "INBOUND_STALE",
+      "coreStatus": "UNCERTAIN",
       "inputEventIds": [
        "evt-stale-12011-ndls-etd",
        "evt-stale-12391-mb-departed"
@@ -265,14 +277,14 @@
       "freshness": "STALE",
       "inboundAgeMinutes": 40,
       "staleAfterMinutes": 15,
-      "estimatedArrival": null,
+      "estimatedArrival": "2026-12-15T05:13:00+05:30",
       "connectingDeparture": "2026-12-15T07:40:00+05:30",
       "transferMinutes": {
        "min": 10,
        "max": 20
       },
-      "unconfirmedBufferMinutes": 0,
-      "spareMinutes": null,
+      "safetyMarginMinutes": 10,
+      "bufferMinutes": 117,
       "assumedRun": {
        "train": "12391",
        "from": "MB",
@@ -280,7 +292,13 @@
        "minutes": 203,
        "source": "Scheduled timetable: Moradabad 01:17 to New Delhi 04:40 (etrain.info, checked 17 Dec 2026). The real running time can differ."
       },
-      "alternative": null
+      "alternative": {
+       "train": "12925",
+       "name": "Paschim Express",
+       "scheduledDeparture": "2026-12-15T11:05:00+05:30",
+       "label": "Scheduled Alternative",
+       "seats": "Not checked"
+      }
      }
     }
    ],

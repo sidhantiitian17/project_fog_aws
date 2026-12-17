@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import tempfile
 import unittest
 
@@ -30,5 +31,6 @@ class UiData(unittest.TestCase):
     def test_ui_never_fetches_providers(self):
         with open(os.path.join(engine.UI_DIR, "app.js"), encoding="utf-8") as f:
             js = f.read()
-        self.assertEqual(js.count("fetch("), 1)
-        self.assertIn('fetch("replay-data.json")', js)
+        self.assertEqual(js.count("fetch("), 3)
+        self.assertEqual(re.findall(r'fetch\("([^"]+)"', js),
+                         ["/api/local-recorder", "/api/local-recorder", "replay-data.json"])

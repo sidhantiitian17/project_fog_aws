@@ -7,12 +7,10 @@ from . import engine
 
 
 def serve(port):
-    import functools
-    import http.server
+    from .local_server import make_server
 
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=engine.UI_DIR)
-    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"Fog Mode replay UI on http://127.0.0.1:{port} (Ctrl+C to stop)")
+    with make_server(port) as httpd:
+        print(f"Fog Mode replay UI on http://127.0.0.1:{httpd.server_port} (Ctrl+C to stop)")
         httpd.serve_forever()
 
 

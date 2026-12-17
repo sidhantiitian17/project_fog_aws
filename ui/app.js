@@ -15,6 +15,7 @@
   let data = [];
   let scenario = null;
   let index = 0;
+  let saving = false;
 
   // Times are ISO 8601 with +05:30, so the wall-clock time is characters 11 to 16.
   const hhmm = (iso) => (iso ? iso.slice(11, 16) : "–");
@@ -132,6 +133,7 @@
     index = Math.max(0, Math.min(i, scenario.steps.length - 1));
     renderSteps();
     renderStatus();
+    $("save-status").textContent = "";
   }
 
   function select(id) {
@@ -151,6 +153,38 @@
     $("score").hidden = false;
     $("reveal").hidden = true;
   });
+
+  $("save-decision").addEventListener("click", async () => {
+    if (!scenario || saving) return;
+    const decision = scenario.steps[index].decision;
+    const sameStep = () => scenario.steps[index].decision === decision;
+    saving = true;
+    $("save-decision").disabled = true;
+    $("save-status").textContent = "Saving to DynamoDB Local…";
+    try {
+      const response = await fetch("/api/local-recorder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scenarioId: decision.scenarioId, stepId: decision.stepId }),
+      });
+      const saved = await response.json();
+      if (!response.ok) throw new Error(saved.error);
+      if (!sameStep()) return;
+      $("save-status").textContent = saved.created
+        ? "Saved to DynamoDB Local." + (saved.notification === "simulated" ? " Simulated warning recorded." : "")
+        : "Already saved. No duplicate record or warning.";
+    } catch {
+      if (sameStep()) $("save-status").textContent = "Save not confirmed. Check DynamoDB Local and retry.";
+    } finally {
+      saving = false;
+      $("save-decision").disabled = false;
+    }
+  });
+
+  fetch("/api/local-recorder")
+    .then((r) => r.ok ? r.json() : null)
+    .then((settings) => { if (settings?.enabled) $("local-recorder").hidden = false; })
+    .catch(() => {}); // A static viewer has no local recorder.
 
   fetch("replay-data.json")
     .then((r) => {

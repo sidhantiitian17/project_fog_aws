@@ -1,0 +1,79 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Fog Mode replay storage only; no live provider traffic or email.
+Resources:
+  ReplayTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PROVISIONED
+      ProvisionedThroughput: {ReadCapacityUnits: 1, WriteCapacityUnits: 1}
+      AttributeDefinitions: [{AttributeName: pk, AttributeType: S}]
+      KeySchema: [{AttributeName: pk, KeyType: HASH}]
+
+  ReplayRecorder:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: replay_sink/
+      Handler: handler.lambda_handler
+      Runtime: python3.12
+      Timeout: 10
+      MemorySize: 128
+      ReservedConcurrentExecutions: 1
+      Environment:
+        Variables:
+          REPLAY_TABLE: !Ref ReplayTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt ReplayTable.Arn
+
+  ReplayAlerts:
+    Type: AWS::SNS::Topic
+
+  DisabledScheduleGroup:
+    Type: AWS::Scheduler::ScheduleGroup
+
+  SchedulerInvokeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref AWS::AccountId
+              ArnLike:
+                'aws:SourceArn': !Sub 'arn:${AWS::Partition}:scheduler:${AWS::Region}:${AWS::AccountId}:schedule-group/${DisabledScheduleGroup}'
+      Policies:
+        - PolicyName: InvokeReplayRecorder
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt ReplayRecorder.Arn
+
+  DisabledScheduler:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      GroupName: !Ref DisabledScheduleGroup
+      State: DISABLED
+      ScheduleExpression: rate(5 minutes)
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      Target:
+        Arn: !GetAtt ReplayRecorder.Arn
+        RoleArn: !GetAtt SchedulerInvokeRole.Arn
+        Input: '{"mode":"scheduler-disabled"}'
+        RetryPolicy: {MaximumEventAgeInSeconds: 60, MaximumRetryAttempts: 0}
+
+Outputs:
+  RecorderFunction:
+    Value: !Ref ReplayRecorder
+  ReplayTableName:
+    Value: !Ref ReplayTable
+  AlertsTopicArn:
+    Value: !Ref ReplayAlerts

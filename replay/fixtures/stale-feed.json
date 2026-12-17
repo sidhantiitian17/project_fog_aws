@@ -1,0 +1,31 @@
+{
+  "scenarioId": "stale-feed",
+  "label": "Constructed replay example, not live data",
+  "source": "Made-up example where the latest update is too old to trust. It is not a record of a real run.",
+  "names": {"12391": "Shramjeevi Express", "12011": "Kalka Shatabdi", "12925": "Paschim Express"},
+  "trip": {
+    "station": "NDLS",
+    "destination": "CDG",
+    "walkMin": 10,
+    "walkMax": 20,
+    "first": {"number": "12391", "date": "2026-12-14", "scheduled": "2026-12-15T04:40:00+05:30"},
+    "second": {"number": "12011", "date": "2026-12-15", "scheduled": "2026-12-15T07:40:00+05:30", "to": "CDG"},
+    "alternatives": [
+      {"number": "12925", "date": "2026-12-14", "scheduled": "2026-12-15T11:15:00+05:30", "to": "CDG"}
+    ]
+  },
+  "assumedRun": {
+    "train": "12391", "from": "MB", "to": "NDLS", "minutes": 205,
+    "source": "Archive timetable (MIT-licensed Indian-Railway-Data). It may be out of date."
+  },
+  "events": [
+    {"id": "evt-stale-12391-mb-departed", "train": "12391", "station": "MB", "kind": "DEPARTED",
+     "time": "2026-12-15T01:50:00+05:30", "publishedAt": "2026-12-15T01:50:00+05:30", "publication": "assumed"},
+    {"id": "evt-stale-12011-ndls-etd", "train": "12011", "station": "NDLS", "kind": "ETD",
+     "time": "2026-12-15T07:40:00+05:30", "publishedAt": "2026-12-15T02:20:00+05:30", "publication": "assumed"}
+  ],
+  "steps": [
+    {"stepId": "step-001", "evaluateAt": "2026-12-15T02:30:00+05:30"}
+  ],
+  "scoring": null
+}

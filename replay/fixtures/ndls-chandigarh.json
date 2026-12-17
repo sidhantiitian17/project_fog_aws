@@ -1,0 +1,33 @@
+{
+  "scenarioId": "ndls-chandigarh",
+  "label": "Historical replay, not live data",
+  "source": "Recorded run of 15 Dec 2026, as shared by the team. When each update was published is not known, so publication times are assumed equal to the event time.",
+  "names": {"12391": "Shramjeevi Express", "12011": "Kalka Shatabdi", "12925": "Paschim Express"},
+  "trip": {
+    "station": "NDLS",
+    "destination": "CDG",
+    "walkMin": 10,
+    "walkMax": 20,
+    "first": {"number": "12391", "date": "2026-12-14", "scheduled": "2026-12-15T04:40:00+05:30"},
+    "second": {"number": "12011", "date": "2026-12-15", "scheduled": "2026-12-15T07:40:00+05:30", "to": "CDG"},
+    "alternatives": [
+      {"number": "12925", "date": "2026-12-14", "scheduled": "2026-12-15T11:15:00+05:30", "to": "CDG"}
+    ]
+  },
+  "assumedRun": {
+    "train": "12391", "from": "MB", "to": "NDLS", "minutes": 205,
+    "source": "Archive timetable (MIT-licensed Indian-Railway-Data): Moradabad 01:45 to New Delhi 05:10. It may be out of date."
+  },
+  "events": [
+    {"id": "evt-12391-mb-departed", "train": "12391", "station": "MB", "kind": "DEPARTED",
+     "time": "2026-12-15T04:23:00+05:30", "publishedAt": "2026-12-15T04:23:00+05:30", "publication": "assumed"}
+  ],
+  "steps": [
+    {"stepId": "step-001", "evaluateAt": "2026-12-15T04:15:00+05:30"},
+    {"stepId": "step-002", "evaluateAt": "2026-12-15T04:25:00+05:30"}
+  ],
+  "scoring": {
+    "actualArrival": {"train": "12391", "station": "NDLS", "time": "2026-12-15T08:43:00+05:30"},
+    "alternativeDeparted": {"train": "12925", "station": "NDLS", "time": "2026-12-15T11:08:00+05:30"}
+  }
+}

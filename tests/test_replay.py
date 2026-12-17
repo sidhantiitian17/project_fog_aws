@@ -8,7 +8,6 @@ from contextlib import redirect_stdout, redirect_stderr
 
 from replay import engine
 from replay.__main__ import main
-from replay import v51_core as core
 
 ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
@@ -17,17 +16,23 @@ def step(s, at, step_id="probe"):
     return engine.decide(s, {"stepId": step_id, "evaluateAt": at})
 
 
-class StatusMapping(unittest.TestCase):
-    def test_mapping(self):
-        self.assertEqual(engine.map_status("ON_TRACK"), "SAFE")
-        for st in ("TIGHT", "AT_RISK", "HIGH_RISK", "CANCELLED"):
-            self.assertEqual(engine.map_status(st), "AT_RISK")
-        for st in ("UNCERTAIN", "VERIFY_DEPARTURE", "DEPARTED", "SOMETHING_NEW", None):
-            self.assertEqual(engine.map_status(st), "UNKNOWN")
+class Rules(unittest.TestCase):
+    def test_only_one_rule_is_safe(self):
+        self.assertEqual([k for k, v in engine.RULES.items() if v == "SAFE"], ["TRANSFER_FITS"])
+        self.assertTrue(set(engine.RULES.values()) <= set(engine.STATUSES))
 
-    def test_only_on_track_is_safe(self):
-        safe = [k for k, v in engine.STATUS_MAP.items() if v == "SAFE"]
-        self.assertEqual(safe, ["ON_TRACK"])
+    def test_every_step_names_a_known_rule(self):
+        for sid in engine.scenario_ids():
+            for out in engine.replay(sid):
+                rule = out["evidence"]["rule"]
+                self.assertEqual(engine.RULES[rule], out["decision"]["status"])
+
+    def test_no_connecting_update_is_never_safe(self):
+        s = copy.deepcopy(engine.load("safe-connection"))
+        s["events"] = [e for e in s["events"] if e["train"] != "12011"]
+        out = step(s, "2026-12-15T01:30:00+05:30")
+        self.assertEqual(out["decision"]["status"], "UNKNOWN")
+        self.assertEqual(out["evidence"]["rule"], "DEPARTURE_UNCONFIRMED")
 
 
 class PayloadContract(unittest.TestCase):
@@ -80,8 +85,8 @@ class NdlsChandigarh(unittest.TestCase):
 
     def test_warning_before_connecting_departure(self):
         warn = next(x for x in self.steps if x["decision"]["status"] == "AT_RISK")
-        self.assertLess(core.stamp(warn["evidence"]["evaluatedAt"]), core.stamp("2026-12-15T07:40:00+05:30"))
-        self.assertEqual(warn["evidence"]["estimatedArrival"], "2026-12-15T07:48:00+05:30")
+        self.assertLess(engine.seconds(warn["evidence"]["evaluatedAt"]), engine.seconds("2026-12-15T07:40:00+05:30"))
+        self.assertEqual(warn["evidence"]["estimatedArrival"], "2026-12-15T07:46:00+05:30")
         self.assertEqual(warn["evidence"]["inputEventIds"], ["evt-12391-mb-departed"])
 
     def test_alternative_is_scheduled_not_a_seat(self):
@@ -107,7 +112,7 @@ class NdlsChandigarh(unittest.TestCase):
         sc = engine.score("ndls-chandigarh")["scoring"]
         self.assertTrue(sc["actualArrivalAfterDeparture"])
         self.assertEqual(sc["firstWarning"]["minutesBeforeConnectingDeparture"], 195)
-        self.assertEqual(sc["firstWarning"]["estimateErrorMinutes"], 55)
+        self.assertEqual(sc["firstWarning"]["estimateErrorMinutes"], 57)
         self.assertEqual(sc["alternativeDeparted"]["label"], "Scheduled Alternative")
 
 
